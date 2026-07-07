@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.game-board {
+  touch-action: manipulation;
+}
+
+.game-board button {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
