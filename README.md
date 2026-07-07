@@ -1,80 +1,41 @@
-<<<<<<< HEAD
-# React + TypeScript + Vite
+# Tic-Tac-Toe — React + TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Tic-Tac-Toe game with a minimax-powered unbeatable AI, built to practice
+React state management, TypeScript, and game-tree search algorithms.
 
-Currently, two official plugins are available:
+## Live Demo
+[link once deployed — see below]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Human vs AI with three difficulty levels
+  - Easy: random moves
+  - Medium: win/block heuristic with center preference
+  - Hard: full minimax search (mathematically unbeatable)
+- Scoreboard with win/draw tracking
+- Restart round / reset scores
+- Animated piece placement and winning-line highlight (Framer Motion)
+- Responsive, dark-themed UI
 
-## React Compiler
+## Tech Stack
+React 19 · TypeScript · Vite · Tailwind CSS · Framer Motion
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Running locally
+\`\`\`bash
+git clone https://github.com/YOUR_USERNAME/tic-tac-toe.git
+cd tic-tac-toe
+npm install
+npm run dev
+\`\`\`
 
-## Expanding the ESLint configuration
+## Architecture notes
+Game logic (`src/lib/gameLogic.ts`) is written as pure functions with no
+React dependency, which keeps win-detection and the AI algorithms easy to
+reason about and unit test independently of the UI.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-=======
-# Tic-Tac-Toe-Game
-A Tic-Tac-Toe game with a minimax-powered unbeatable AI
->>>>>>> 36ddfee1f681bd2f3eed7a6880bf27db865a6b80
+## What I learned
+- Implementing minimax recursion and understanding maximizing/minimizing
+  player perspectives
+- Managing derived state and side effects with `useEffect` for the AI's
+  delayed move
+- Structuring a small React app with clear separation between pure logic,
+  presentational components, and stateful container components
